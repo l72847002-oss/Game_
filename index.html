@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>SONGVERSE</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#070812;
+    color:white;
+}
+
+header{
+    height:70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 7%;
+    background:#101222;
+    border-bottom:1px solid #292d46;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#8b6cff;
+}
+
+nav a{
+    color:#ddd;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+.hero{
+    text-align:center;
+    padding:65px 20px;
+}
+
+.hero h1{
+    font-size:52px;
+}
+
+.hero span{
+    color:#8b6cff;
+}
+
+.hero p{
+    margin-top:15px;
+    color:#999;
+}
+
+.search{
+    max-width:650px;
+    margin:30px auto;
+    display:flex;
+}
+
+.search input{
+    flex:1;
+    padding:17px;
+    background:#14172a;
+    color:white;
+    border:1px solid #303652;
+    outline:none;
+}
+
+.search button,
+.primary{
+    padding:15px 25px;
+    border:0;
+    background:#7657ff;
+    color:white;
+    cursor:pointer;
+}
+
+section{
+    padding:45px 7%;
+}
+
+.title{
+    font-size:28px;
+    margin-bottom:25px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(210px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#121526;
+    border:1px solid #292e4a;
+    border-radius:18px;
+    padding:18px;
+}
+
+.cover{
+    height:150px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:50px;
+    background:linear-gradient(
+        135deg,
+        #7657ff,
+        #e84bd8
+    );
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#999;
+    margin-top:7px;
+}
+
+.play{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border:0;
+    border-radius:10px;
+    background:#242944;
+    color:white;
+    cursor:pointer;
+}
+
+.play:hover{
+    background:#7657ff;
+}
+
+.editor{
+    max-width:850px;
+    margin:auto;
+    padding:30px;
+    background:#111426;
+    border:1px solid #292e4a;
+    border-radius:20px;
+}
+
+.editor label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:7px;
+}
+
+input,select{
+    width:100%;
+    padding:13px;
+    background:#080a15;
+    color:white;
+    border:1px solid #303653;
+    border-radius:9px;
+}
+
+.range{
+    margin:12px 0 25px;
+}
+
+.range input{
+    padding:0;
+}
+
+.value{
+    color:#8b6cff;
+    font-weight:bold;
+}
+
+.effects{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.generate{
+    width:100%;
+    margin-top:25px;
+    padding:16px;
+    background:#7657ff;
+    color:white;
+    border:0;
+    border-radius:12px;
+    font-size:17px;
+    cursor:pointer;
+}
+
+.player{
+    display:none;
+    margin-top:25px;
+    padding:20px;
+    background:#191d33;
+    border-radius:15px;
+}
+
+canvas{
+    width:100%;
+    height:100px;
+    background:#05060d;
+    margin:15px 0;
+    border-radius:10px;
+}
+
+.result{
+    margin-top:20px;
+    padding:20px;
+    background:#181c31;
+    border-radius:12px;
+    display:none;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🎵 SONGVERSE</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#songs">Songs</a>
+<a href="#studio">Studio</a>
+<a href="#game">Game</a>
+</nav>
+
+</header>
+
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+<h1>Welcome to <span>SongVerse</span></h1>
+
+<p>
+Search • Play • Remix • Create • Game
+</p>
+
+<div class="search">
+
+<input
+id="searchInput"
+placeholder="Search international songs..."
+oninput="searchSongs()"
+>
+
+<button onclick="searchSongs()">
+🔎 Search
+</button>
+
+</div>
+
+</div>
+
+
+<!-- SONGS -->
+
+<section id="songs">
+
+<h2 class="title">🔥 International Songs</h2>
+
+<div class="cards" id="songList">
+
+<div class="card" data-name="blinding lights">
+
+<div class="cover">🎧</div>
+
+<h3>Blinding Lights</h3>
+
+<p>The Weeknd</p>
+
+<button
+class="play"
+onclick="openPlayer('Blinding Lights')"
+>
+▶ Open
+</button>
+
+</div>
+
+
+<div class="card" data-name="shape of you">
+
+<div class="cover">🎵</div>
+
+<h3>Shape of You</h3>
+
+<p>Ed Sheeran</p>
+
+<button
+class="play"
+onclick="openPlayer('Shape of You')"
+>
+▶ Open
+</button>
+
+</div>
+
+
+<div class="card" data-name="believer">
+
+<div class="cover">🔥</div>
+
+<h3>Believer</h3>
+
+<p>Imagine Dragons</p>
+
+<button
+class="play"
+onclick="openPlayer('Believer')"
+>
+▶ Open
+</button>
+
+</div>
+
+
+<div class="card" data-name="stay">
+
+<div class="cover">💜</div>
+
+<h3>Stay</h3>
+
+<p>The Kid LAROI</p>
+
+<button
+class="play"
+onclick="openPlayer('Stay')"
+>
+▶ Open
+</button>
+
+</div>
+
+</div>
+
+
+<div class="player" id="player">
+
+<h2 id="currentSong">
+🎵 Song
+</h2>
+
+<canvas id="visualizer"></canvas>
+
+<button
+class="play"
+onclick="startAudio()"
+>
+▶ Start Audio
+</button>
+
+<button
+class="play"
+onclick="stopAudio()"
+>
+⏹ Stop
+</button>
+
+</div>
+
+</section>
+
+
+<!-- SOUND STUDIO -->
+
+<section id="studio">
+
+<h2 class="title">🎛️ Sound Studio</h2>
+
+<div class="editor">
+
+<label>🎵 Upload your audio</label>
+
+<input
+type="file"
+id="audioFile"
+accept="audio/*"
+onchange="loadAudio(event)"
+>
+
+
+<div class="effects">
+
+<div class="range">
+
+<label>🔊 Volume</label>
+
+<input
+type="range"
+id="volume"
+min="0"
+max="2"
+step="0.01"
+value="1"
+oninput="changeVolume()"
+>
+
+<span
+class="value"
+id="volumeValue"
+>
+100%
+</span>
+
+</div>
+
+
+<div class="range">
+
+<label>🎚️ Pitch</label>
+
+<input
+type="range"
+id="pitch"
+min="0.5"
+max="2"
+step="0.01"
+value="1"
+oninput="showValue('pitch
